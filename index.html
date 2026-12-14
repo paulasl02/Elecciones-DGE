@@ -1,0 +1,610 @@
+<!doctype html>
+<html lang="es">
+ <head><meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Programa electoral · DGE 2026/2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@500;600;700;800&amp;family=Open+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+:root{
+  --green:#8bb698;
+  --green-light:#bdd9c6;
+  --green-band:#a6cab2;
+  --green-deep:#5f8a6d;
+  --ink:#141414;
+  --display:"League Spartan",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --text:"Open Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font-family:var(--text);color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+a{color:inherit}
+img{display:block;max-width:100%}
+[hidden]{display:none!important}
+
+/* ---------- top bar & menu button ---------- */
+.menu-btn{position:fixed;top:20px;left:20px;z-index:60;width:54px;height:54px;border-radius:50%;background:var(--green);box-shadow:0 2px 14px rgba(0,0,0,.14);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.menu-btn span{display:block;width:22px;height:2px;background:#fff;border-radius:2px}
+.menu-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] span:nth-child(2){opacity:0}
+.menu-btn[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.brand{position:fixed;top:0;right:0;height:94px;display:flex;align-items:center;padding:0 32px;z-index:20;font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--green-deep);pointer-events:auto;text-decoration:none;cursor:pointer}
+body[data-page="inicio"] .brand{display:none}
+
+/* ---------- drawer ---------- */
+.drawer{position:fixed;top:0;left:0;bottom:0;width:min(440px,88vw);background:var(--green);color:#fff;z-index:50;overflow-y:auto;padding:104px 36px 48px;transform:translateX(-102%);visibility:hidden;transition:transform .35s ease,visibility .35s}
+.drawer.open{transform:none;visibility:visible}
+.scrim{position:fixed;inset:0;background:rgba(20,20,20,.38);z-index:40;opacity:0;pointer-events:none;transition:opacity .35s}
+.scrim.open{opacity:1;pointer-events:auto}
+.drawer-kicker{margin:0 0 14px;font-family:var(--display);font-weight:700;font-size:14px;letter-spacing:.12em;opacity:.85}
+.menu{list-style:none;margin:0;padding:0}
+.menu a{display:flex;align-items:baseline;gap:14px;padding:12px 0;text-decoration:none;font-family:var(--display);font-weight:600;font-size:21px;line-height:1.2;text-transform:uppercase;border-bottom:1px solid rgba(255,255,255,.28);opacity:.92}
+.menu a:hover{opacity:1}
+.menu a .n{min-width:30px;font-weight:800;opacity:.8}
+.menu a.current{font-weight:800;opacity:1}
+.menu a.current .n{opacity:1}
+
+/* ---------- home ---------- */
+.hero{position:relative;height:100vh;min-height:620px;overflow:hidden;background:#2a2a2a}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.hero-panel{position:absolute;top:0;right:0;bottom:0;width:50%;background:#8bb698;border-radius:50% 0 0 50% / 50% 0 0 50%;isolation:isolate}
+.hero-panel::before{content:"";position:absolute;top:0;bottom:0;right:0;left:-5%;background:var(--green-band);border-radius:inherit;z-index:-1}
+.hero-text{position:absolute;top:50%;left:9%;right:6%;transform:translateY(-50%);color:#fff}
+.hero-kicker{margin:0;font-family:var(--display);font-weight:800;font-size:clamp(26px,3vw,50px);line-height:1;text-transform:uppercase}
+.hero-title{margin:.18em 0 .1em;font-family:var(--display);font-weight:800;font-size:clamp(50px,7.3vw,122px);line-height:.92;text-transform:uppercase;letter-spacing:-.01em}
+.hero-name{margin:0;font-family:var(--display);font-weight:700;font-size:clamp(20px,2vw,34px);line-height:1.12}
+
+.m-band{display:none}
+.blank{background:#fff;padding:6vh 6vw 4vh}
+.blank-in{max-width:1000px;margin:0 auto;text-align:center}
+.blank-title{margin:0 0 22px;font-family:var(--display);font-weight:800;text-transform:uppercase;color:var(--green);font-size:clamp(40px,4.8vw,70px);line-height:1}
+.blank-text{
+  margin:0;
+  font-family:var(--text);
+  font-weight:400;
+  font-size:clamp(18px,1.9vw,26.67px);
+  line-height:1.6;
+  color:#000;
+  text-align:justify;
+}
+.blank-saludo,
+.blank-despedida{
+  margin:0 0 1em;
+  font-family:var(--text);
+  font-weight:400;
+  font-size:clamp(18px,1.9vw,26.67px);
+  line-height:1.6;
+  color:#000;
+  text-align:justify;
+}
+.site-footer{background:#8bb698;padding:26px 6vw;text-align:center;font-family:var(--text);font-size:14px;line-height:1.357;color:#ffffff}
+
+.closing{background:var(--green);min-height:60vh;display:flex;align-items:flex-end;justify-content:center;padding:6vh 6vw 10vh}
+.closing h2{margin:0;max-width:1240px;text-align:center;color:#fff;font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:clamp(30px,4vw,64px);line-height:1.04}
+
+/* ---------- shared ---------- */
+.frame{background:var(--green-light);padding:14px;border-radius:44px}
+.frame-in{background:var(--green);padding:12px;border-radius:34px}
+.frame-in img{width:100%;border-radius:24px;object-fit:cover}
+.page-title{margin:0 0 56px;font-family:var(--display);font-weight:800;color:var(--green);text-transform:uppercase;font-size:clamp(40px,4.8vw,78px);line-height:1;letter-spacing:-.01em}
+
+@media (min-width:901px){
+  .topic.mid .topic-media{position:static;align-self:center}
+  .topic.fit .topic-media{position:relative;align-self:stretch}
+  .topic.fit .media-stack{position:absolute;top:0;bottom:0;left:0;right:0;display:flex;flex-direction:column}
+  .topic.fit .frame{flex:1;display:flex;min-height:0}
+  .topic.fit .frame-in{flex:1;display:flex;min-height:0}
+  .topic.fit .frame-in img{width:100%;height:100%;object-fit:cover}
+}
+
+/* ---------- team ---------- */
+.team-page{max-width:1400px;margin:0 auto;padding:124px 6vw 110px}
+.team{display:grid;grid-template-columns:minmax(260px,1fr) minmax(0,2fr);gap:56px;align-items:center}
+.team-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 36px;align-items:start}
+.person{margin:0;text-align:center}
+.person .frame{margin-bottom:20px}
+.person img{width:100%;aspect-ratio:1/1;object-fit:cover}
+.person .role{display:block;font-weight:700;font-size:17px;line-height:1.3}
+.person .name{display:block;font-size:16px;line-height:1.35;color:#222}
+.person.big .role{font-size:19px}
+.person.big .name{font-size:18px}
+
+/* ---------- topic pages ---------- */
+.topic{max-width:1400px;margin:0 auto;padding:124px 6vw 120px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:6vw;align-items:start}
+.topic .page-title{margin-bottom:30px}
+.topic-media{position:sticky;top:110px}
+.media-stack{display:grid;gap:28px}
+.m-img{display:none}
+.topic.center{align-items:center}
+.topic-media .frame-in img{height:var(--h,min(68vh,620px));object-fit:cover}
+.lead{margin:0 0 16px;font-weight:700;font-size:18px;line-height:1.5}
+.text{margin:0 0 20px;font-size:17px;line-height:1.65;color:#222}
+.group{margin:40px 0 4px;font-family:var(--display);font-weight:800;font-size:26px;letter-spacing:.07em;text-transform:uppercase;color:var(--green-deep)}
+.acc{border-top:1px solid #cfe2d5}
+.acc:last-child{border-bottom:1px solid #cfe2d5}
+.acc-btn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:20px;text-align:left;padding:17px 0}
+.acc-title{font-family:var(--display);font-weight:700;font-size:clamp(17px,1.45vw,21px);line-height:1.22;text-transform:uppercase;color:var(--green-deep)}
+.acc-num{font-weight:800;margin-right:6px}
+.acc-icon{position:relative;flex:none;width:16px;height:16px}
+.acc-icon::before,.acc-icon::after{content:"";position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:var(--green-deep)}
+.acc-icon::after{transform:rotate(90deg)}
+.acc.open .acc-icon::after{display:none}
+.acc-panel{padding:0 0 22px;font-size:16px;line-height:1.6;color:#222}
+.info{color:#8a8a8a;font-style:italic}
+
+@media (max-width:900px){
+  .topic{grid-template-columns:1fr;gap:40px;padding-top:112px}
+  .topic-media{position:static;order:-1}
+  .topic-media .frame-in img{height:auto;aspect-ratio:4/3}
+  .page-title{margin-bottom:36px}
+  .team{grid-template-columns:1fr;gap:44px}
+  .team-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 22px}
+}
+@media (max-width:760px){
+  .hero-panel{top:auto;left:0;width:100%;height:64%;border-radius:44px 44px 0 0 / 44px 44px 0 0}
+  .hero-panel::before{left:0;top:-3%;right:0;bottom:auto;height:calc(100% + 3%);border-radius:inherit}
+  .hero-text{left:8%;right:8%;top:50%}
+  .hero-bg{object-position:30% 20%}
+  .brand{height:76px;padding:0 20px;font-size:12px}
+  .team-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .person .role{font-size:15px}
+  .person .name{font-size:14px}
+  .person.big .role{font-size:17px}
+  .person.big .name{font-size:16px}
+}
+@media (max-width:760px){
+  .hero{height:auto;min-height:0;display:block}
+  .hero-bg{position:relative;inset:auto;height:56vh;min-height:300px;display:block}
+  .hero-panel{position:relative;top:auto;left:auto;right:auto;bottom:auto;width:100%;height:auto;margin-top:0;border-radius:0;z-index:1;padding-top:0}
+  .hero-panel::before{display:none}
+  .hero-text{position:relative;top:auto;left:auto;right:auto;transform:none;padding:56px 8% 64px;text-align:center}
+  .hero-text .hero-kicker,.hero-text .hero-title,.hero-text .hero-name{text-align:center}
+  .m-img{display:block;margin:26px 0 30px}
+  .m-img.m-top{margin:4px 0 30px}
+  .topic-media .frame-in img,.m-img .frame-in img{height:auto;aspect-ratio:16/9}
+  .topic-media{display:none}
+  .topic,.topic.center,.topic.mid{align-items:stretch;justify-items:stretch;grid-template-columns:minmax(0,1fr)}
+  .topic-main{min-width:0;width:100%}
+  .m-img,.m-img .frame-in{width:100%}
+  .m-img .frame-in img{width:100%;height:auto}
+  .m-top{margin:0 0 30px}
+  .one-m .media-stack .frame:nth-child(2){display:none}
+}
+@media (max-width:760px){
+  .hero{height:auto;min-height:0;display:flex;flex-direction:column;overflow:visible}
+  .m-band{order:0}
+  .hero-bg{order:1;position:relative;inset:auto;display:block;width:100%;height:52vh;min-height:280px}
+  .hero-panel{display:none}
+  .m-band{display:block;background:#8bb698;color:#fff;text-align:center;padding:56px 8% 64px}
+  .m-band .hero-kicker,.m-band .hero-title,.m-band .hero-name{color:#fff;text-align:center;margin-left:auto;margin-right:auto}
+  .m-band .hero-title{margin:.2em 0 .14em}
+}
+/* ---------- BOTÓN DE ACCESIBILIDAD ---------- */
+.accessibility-btn{
+  position:fixed;
+  bottom:24px;
+  left:24px;
+  z-index:100;
+  width:58px;
+  height:58px;
+  border-radius:50%;
+  background:#5f8a6d;
+  color:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 3px 14px rgba(0,0,0,.25);
+  cursor:pointer;
+  transition:transform .2s, background .2s;
+}
+.accessibility-btn:hover{
+  transform:scale(1.08);
+}
+.accessibility-btn svg{
+  width:34px;
+  height:34px;
+}
+.accessibility-btn:focus-visible{
+  outline:3px solid #141414;
+  outline-offset:4px;
+}
+
+/* ---------- MODO DE ACCESIBILIDAD ---------- */
+
+/* ---------- MODO DE ACCESIBILIDAD ---------- */
+
+@font-face {
+  font-family: "OpenDyslexic";
+  src: url("https://cdn.jsdelivr.net/gh/madjeek-web/open-dyslexic@main/OpenDyslexic-2025/opendyslexic-regular-webfont.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "OpenDyslexic";
+  src: url("https://cdn.jsdelivr.net/gh/madjeek-web/open-dyslexic@main/OpenDyslexic-2025/opendyslexic-bold-webfont.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+
+body.accessibility-mode{
+  --green:#000;
+  --green-light:#000;
+  --green-band:#000;
+  --green-deep:#000;
+  font-family:"OpenDyslexic",Arial,sans-serif;
+}
+
+body.accessibility-mode *{
+  font-family:"OpenDyslexic",Arial,sans-serif!important;
+}
+
+body.accessibility-mode .drawer,
+body.accessibility-mode .hero-panel,
+body.accessibility-mode .hero-panel::before,
+body.accessibility-mode .m-band,
+body.accessibility-mode .site-footer,
+body.accessibility-mode .closing,
+body.accessibility-mode .frame,
+body.accessibility-mode .frame-in{
+  background:#000!important;
+}
+
+body.accessibility-mode .blank-title,
+body.accessibility-mode .page-title,
+body.accessibility-mode .group,
+body.accessibility-mode .acc-title,
+body.accessibility-mode .brand{
+  color:#000!important;
+}
+
+body.accessibility-mode .blank,
+body.accessibility-mode .topic,
+body.accessibility-mode .team-page{
+  background:#fff!important;
+}
+
+body.accessibility-mode .text,
+body.accessibility-mode .acc-panel,
+body.accessibility-mode .lead,
+body.accessibility-mode .person .name{
+  color:#000!important;
+}
+
+body.accessibility-mode .hero-text,
+body.accessibility-mode .m-band,
+body.accessibility-mode .closing h2,
+body.accessibility-mode .site-footer,
+body.accessibility-mode .drawer{
+  color:#fff!important;
+}
+
+body.accessibility-mode .accessibility-btn{
+  background:#5f8a6d!important;
+  color:#fff!important;
+}
+/* Título más pequeño: solo accesibilidad en escritorio */
+@media (min-width: 769px) {
+  body.accessibility-mode .hero h1 {
+    font-size: 2.2rem;
+  }
+}
+/* Título ligeramente más pequeño: accesibilidad en móvil */
+@media (max-width: 768px) {
+  body.accessibility-mode .hero h1 {
+    font-size: 1.8rem;
+  }
+}
+.blank-in .closing{
+  width:100vw;
+  margin-left:calc(50% - 50vw);
+  margin-bottom:-4vh;
+}
+.closing{
+  margin-bottom:0;
+}
+
+body{
+  margin-bottom:0;
+}
+</style>
+  <style>@font-face{font-family:'YAFdJt8dAY0,1';src:url('https://font-public.canva.com/YAFdJt8dAY0/0/OpenSans-ExtraBoldItalic6832700131806990.def419ea5339a2679ef14ecab0d3557a.woff2') format('woff2'),url('https://font-public.canva.com/YAFdJt8dAY0/0/OpenSans-ExtraBoldItalic6832700131806990.802ab89e252f7d514e24767bb5a64ef7.woff') format('woff'),url('https://font-public.canva.com/YAFdJt8dAY0/0/OpenSans-ExtraBoldItalic6832700131806990.b669e7eb6ee964e71ba655460850cbac.ttf') format('opentype');font-weight:800;font-style:italic;font-display:swap}@font-face{font-family:'YAFdJt8dAY0,1';src:url('https://font-public.canva.com/YAFdJt8dAY0/0/OpenSans-LightItalic10463808557209027085.2c4fcd6fc24a087cc0c8ff02cf8b5192.woff2') format('woff2'),url('https://font-public.canva.com/YAFdJt8dAY0/0/OpenSans-LightItalic10463808557209027085.2eb1f7071c80d8b2e3af99e753f5447f.woff') format('woff'),url('https://font-public.canva.com/YAFdJt8dAY0/0/OpenSans-LightItalic10463808557209027085.66d91f0a759d4938f8b1e7221f12a235.ttf') format('opentype');font-weight:300;font-style:italic;font-display:swap}@font-face{font-family:'YAFdJt8dAY0,1';src:url('https://font-public.canva.com/YAFdJt8dAY0/0/OpenSans-Light11079511804754366555.edc5ef6407f2e2e0713337f40bb724fd.woff2') format('woff2'),url('https://font-public.canva.com/YAFdJt8dAY0/0/OpenSans-Light11079511804754366555.ce066834adee0a7b0eec4925800be48c.woff') format('woff'),url('https://font-public.canva.com/YAFdJt8dAY0/0/OpenSans-Light11079511804754366555.f5f1efdce220756c062c135c813a1bd5.ttf') format('opentype');font-weight:300;font-style:normal;font-display:swap}@font-face{font-family:'YAFdJt8dAY0,1';src:url('https://font-public.canva.com/YAFdJt8dAY0/0/OpenSans-SemiBoldItalic52862997637004175.a9ba116a1550a7bb068e6f55ac5cc438.woff2') format('woff2'),url('https://font-public.canva.com/YAFdJt8dAY0/0/OpenSans-SemiBoldItalic52862997637004175.3f2512a5c950b8be72fe6aee676402a3.woff') format('woff'),url('https://font-public.canva.com/YAFdJt8dAY0/0/OpenSans-SemiBoldItalic52862997637004175.8cbf10dd9145313a248d733dfdc451fb.ttf') format('opentype');font-weight:600;font-style:italic;font-display:swap}@font-face{font-family:'YAFdJt8dAY0,1';src:url('https://font-public.canva.com/YAFdJt8dAY0/0/OpenSans-SemiBold7579094981350308410.a0efd1b7e3b07721952090abbbc06704.woff2') format('woff2'),url('https://font-public.canva.com/YAFdJt8dAY0/0/OpenSans-SemiBold7579094981350308410.2490873d12610c00808970ed1a2a3bd6.woff') format('woff'),url('https://font-public.canva.com/YAFdJt8dAY0/0/OpenSans-SemiBold7579094981350308410.0f937b9cb9d1ad34e6f43eacebed7db0.ttf') format('opentype');font-weight:600;font-style:normal;font-display:swap}@font-face{font-family:'YAFdJt8dAY0,1';src:url('https://font-public.canva.com/YAFdJt8dAY0/0/OpenSans-Bold8095550871886007211.58f54a311b5a192a877760be1fb967f0.woff2') format('woff2'),url('https://font-public.canva.com/YAFdJt8dAY0/0/OpenSans-Bold8095550871886007211.5936789dd099720273ffd70b5dc7577f.woff') format('woff'),url('https://font-public.canva.com/YAFdJt8dAY0/0/OpenSans-Bold8095550871886007211.6ddcd7534c2877e35745c9a4f45e760e.ttf') format('opentype');font-weight:700;font-style:normal;font-display:swap}@font-face{font-family:'YAFdJt8dAY0,1';src:url('https://font-public.canva.com/YAFdJt8dAY0/0/OpenSans-Italic15694974652558861196.7fc196620a6aa1a3fc96d0e4afd399c2.woff2') format('woff2'),url('https://font-public.canva.com/YAFdJt8dAY0/0/OpenSans-Italic15694974652558861196.5b738a017a3e8fd88c7443029d12cfe4.woff') format('woff'),url('https://font-public.canva.com/YAFdJt8dAY0/0/OpenSans-Italic15694974652558861196.8ef61e138ed90104ab43e68191eb80c5.ttf') format('opentype');font-weight:400;font-style:italic;font-display:swap}@font-face{font-family:'YAFdJt8dAY0,1';src:url('https://font-public.canva.com/YAFdJt8dAY0/0/OpenSans-Regular3933337718930570939.58b2543abe9187bb7f592b6bcdbf20d7.woff2') format('woff2'),url('https://font-public.canva.com/YAFdJt8dAY0/0/OpenSans-Regular3933337718930570939.288172d17b7909b0f9c6669f21075c6e.woff') format('woff'),url('https://font-public.canva.com/YAFdJt8dAY0/0/OpenSans-Regular3933337718930570939.8c3019535dc784f38412d936f4767627.ttf') format('opentype');font-weight:400;font-style:normal;font-display:swap}@font-face{font-family:'YAFdJt8dAY0,1';src:url('https://font-public.canva.com/YAFdJt8dAY0/0/OpenSans-MediumItalic1981481479788557259.88f43e190f2d63cb35893c4c40d52c7e.woff2') format('woff2'),url('https://font-public.canva.com/YAFdJt8dAY0/0/OpenSans-MediumItalic1981481479788557259.0935b789945fabdb61bb15e0df0c505e.woff') format('woff'),url('https://font-public.canva.com/YAFdJt8dAY0/0/OpenSans-MediumItalic1981481479788557259.96c3e5696d12daf6eee44675fbbc48d9.ttf') format('opentype');font-weight:500;font-style:italic;font-display:swap}@font-face{font-family:'YAFdJt8dAY0,1';src:url('https://font-public.canva.com/YAFdJt8dAY0/0/OpenSans-Medium8635080525085864101.090eec0b04c884d45c94e4bf7323abee.woff2') format('woff2'),url('https://font-public.canva.com/YAFdJt8dAY0/0/OpenSans-Medium8635080525085864101.5fa9e58a045f100e2108aa8e521d466b.woff') format('woff'),url('https://font-public.canva.com/YAFdJt8dAY0/0/OpenSans-Medium8635080525085864101.8b250f3a2658b73b015132a5603d422f.ttf') format('opentype');font-weight:500;font-style:normal;font-display:swap}@font-face{font-family:'YAFdJt8dAY0,1';src:url('https://font-public.canva.com/YAFdJt8dAY0/0/OpenSans-BoldItalic850709060598958552.fd7ead69e11ee1524ab39d21dd5b2895.woff2') format('woff2'),url('https://font-public.canva.com/YAFdJt8dAY0/0/OpenSans-BoldItalic850709060598958552.551f0afd421cf99f08854bee8586be76.woff') format('woff'),url('https://font-public.canva.com/YAFdJt8dAY0/0/OpenSans-BoldItalic850709060598958552.6128b1ceccde7cfcaae476469ed6f4c2.ttf') format('opentype');font-weight:700;font-style:italic;font-display:swap}@font-face{font-family:'YAFdJt8dAY0,1';src:url('https://font-public.canva.com/YAFdJt8dAY0/0/OpenSans-ExtraBold6384702770332323535.1008e08acb59657af13d7240eb373a33.woff2') format('woff2'),url('https://font-public.canva.com/YAFdJt8dAY0/0/OpenSans-ExtraBold6384702770332323535.ec731359ecb2c41ed51801003bc9f7e3.woff') format('woff'),url('https://font-public.canva.com/YAFdJt8dAY0/0/OpenSans-ExtraBold6384702770332323535.bc2cef207e099b593ec26c3e52fe2ab1.ttf') format('opentype');font-weight:800;font-style:normal;font-display:swap}@font-face{font-family:'YACgEcnJpjs,0';src:url('https://font-public.canva.com/YACgEcnJpjs/0/LeagueSpartan.7cc8cbbd7a330c0d1e7c08c6d6.99ddc70a8ffa326837e6983f9aed0872.woff2') format('woff2'),url('https://font-public.canva.com/YACgEcnJpjs/0/LeagueSpartan.de124ab4fe636436b7f9d3b1f5ac3eed.woff') format('woff'),url('https://font-public.canva.com/YACgEcnJpjs/0/LeagueSpartan.7cc8cbbd7a330c0d1e7c08c6d62711e4.ttf') format('opentype');font-weight:700;font-style:normal;font-display:swap}</style></head>
+ <body data-page="inicio">
+  <button class="menu-btn" id="menuBtn" aria-label="Abrir índice" aria-controls="drawer" aria-expanded="false"><span></span><span></span><span></span></button>
+  <button
+  class="accessibility-btn"
+  id="accessibilityBtn"
+  aria-label="Activar modo de accesibilidad"
+  aria-pressed="false"
+  title="Modo de accesibilidad">
+
+  <svg viewBox="0 0 24 24" fill="none"
+       stroke="currentColor" stroke-width="2"
+       stroke-linecap="round" stroke-linejoin="round"
+       aria-hidden="true">
+    <circle cx="12" cy="12" r="9"/>
+    <circle cx="12" cy="7" r="1" fill="currentColor"/>
+    <path d="M5 10h14"/>
+    <path d="M12 11v5"/>
+    <path d="m9 21 3-5 3 5"/>
+  </svg>
+</button>
+  <a class="brand" href="#inicio" aria-label="Volver a la página principal">Programa electoral · DGE 2026/2027</a>
+  <nav class="drawer" id="drawer" aria-label="Índice">
+   <p class="drawer-kicker">ÍNDICE</p>
+   <ol class="menu" id="menu"></ol>
+  </nav>
+  <div class="scrim" id="scrim"></div>
+  <main id="app"></main>
+  <footer class="site-footer">Creado por: PSL, Uso exclusivo para la campaña electoral DGE 26/27</footer>
+  <script>
+/*
+  ============================================================
+  IMÁGENES DE LA WEB
+  Guarda todos los archivos de imagen dentro de la carpeta "img"
+  (al mismo nivel que index.html).
+
+  Para cambiar una imagen, sustituye el nombre/ruta en los
+  campos img o imgs de TEAM, CGE y TOPICS:
+
+  Portada:       img/hero.png
+  Equipo:        img/p2_336.png, img/p2_341.png, img/p2_346.png,
+                 img/p2_369.jpeg, img/p2_381.png
+  Secciones:     img/p3_422.png, img/p4_431.png, img/p5_443.png,
+                 img/p6_79.png, img/p6_80.png, img/p7_467.png,
+                 img/p8_479.png, img/p9_491.png, img/p9_496.png,
+                 img/p10_508.png, img/p11_517.png, img/p11_528.png
+
+  IMPORTANTE: respeta exactamente los nombres y extensiones
+  escritos en el código, o actualiza la ruta correspondiente.
+  ============================================================
+*/
+
+/* ---------- contenido ---------- */
+const TEAM = [
+  {role:"V. Ejecutivo", name:"Aranzazu Lozano López", img:"img/p2_336.png"},
+  {role:"V. Académico", name:"Pablo Conde Bueso", img:"img/p2_341.png"},
+  {role:"V. Jurídico", name:"Antonio Miguel Gil Cabello", img:"img/p2_346.jpeg"},
+  {role:"V. Extensión", name:"Mina Azouagh", img:"img/p2_346.jpeg"},
+  {role:"V. Igualdad e Inclusión", name:"Gara Gutiérrez Díaz", img:"img/p2_381.jpeg"},
+  {role:"Secretaria", name:"María del Pilar Barea Callejas", img:"img/p2_346.png"}
+];
+const CGE = {role:"CGE", name:"Samir Cristian Chahboune Alcalde", img:"img/p2_369.jpeg"};
+
+const TOPICS = [
+  {n:1, title:"Funcionamiento interno", h:"1.FUNCIONAMIENTO INTERNO",
+   lead:"Una DGE fuerte empieza por ser una institución ordenada, transparente y donde trabajar sume y no agote.",
+   body:"Antes de pedir cambios fuera tenemos que funcionar bien dentro. Queremos un calendario previsible, documentación que llegue a tiempo y formas de participar compatibles con ser estudiante, para que el trabajo no recaiga siempre en las mismas personas.",
+   img:"img/p4_431.jpg",
+   groups:[{label:null, items:[
+     ["1.1","Reactivación de la Junta de Delegados","Devolveremos a la Junta su papel central como espacio de colaboración, debate y consenso. Procuraremos que los documentos de mayor calado para los centros pasen antes por ella, de modo que cada delegación pueda aportar con calma y las sesiones del Pleno sean más ágiles."],["1.2","Colaboración entre centros","Impulsaremos la cooperación entre delegaciones para facilitar el desarrollo de eventos conjuntos y que se compartan experiencias, materiales y soluciones. Muchos de los problemas que hoy tiene una delegación ya los ha resuelto otra, y ninguna debería empezar de cero."],["1.3","Revisión normativa","Abriremos grupos de trabajo para revisar y reformar las normativas pertinentes y adaptarlas al nuevo Estatuto del Estudiantado Universitario (Real Decreto 855/2026). Los borradores se compartirán con las delegaciones, cuando proceda, antes de llevarlos a aprobación."],
+     ["1.4","Previsión de agenda","Nuestra previsión es celebrar la Comisión Permanente, como mínimo, cada dos meses, un Pleno ordinario bimestral, dos Juntas de Delegados y dos Juntas de Vocales por semestre y una reunión al mes de cada comisión de área. Además, prepararemos en equipo y con antelación las sesiones del Claustro, del Consejo de Gobierno y de sus comisiones, porque es en los órganos de gobierno donde se refuerza la presencia institucional del estudiantado."],["1.5","Votación remota segura","El pliego ya está hecho y el sistema, diseñado. Reclamaremos su implantación efectiva en la UGR para que el voto secreto pueda ejercerse desde cualquier campus. Participar de verdad en el Pleno no debería depender de dónde estudias ni de poder desplazarte."],["1.6","Plan de conciliación para representantes","Elaboraremos un plan de conciliación y exigiremos la aplicación efectiva del derecho a la ﬂexibilización académica de quienes ejercen representación, de acuerdo con el Estatuto del Estudiantado Universitario."],
+     ["1.7","Comunicación útil y en tiempo real","Consolidaremos Instagram como canal principal para informar sobre acuerdos, plenos, becas y movilizaciones."],["1.8","Contacto con centros y soporte técnico","Mantendremos ordenados los canales de Telegram y las listas de correo con las delegaciones, y actuaremos como puente con el CSIRC para que se prioricen las incidencias técnicas que afectan al estudiantado."],["1.9","Respuestas, no silencios","Daremos respuesta a las comunicaciones institucionales con agilidad, con el objetivo de no superar los cinco días hábiles, y publicaremos respuestas a las dudas más frecuentes sobre becas, evaluación y matrícula."],["1.10","Estatutos de la UGR y Reglamento de la DGE","Supervisaremos junto al Rectorado el cierre final de los Estatutos de la UGR y su posterior aprobación por la Junta de Andalucía. Concluiremos el nuevo Reglamento de la DGE y, en cuanto se aprueben los nuevos Estatutos, lo llevaremos al Pleno para su ratificación."],["1.11","Revisión del trabajo durante el paro académico","Revisaremos y recogeremos todo el trabajo que se realizó durante el paro académico y realizaremos un seguimiento de los acuerdos concluidos. Elaboraremos una guía con aquello que funcionó y lo que no para garantizar un mejor desarrollo en ocasiones posteriores y concienciar de lo que conlleva un paro académico."]]}]},
+  {n:2, title:"Delegaciones de centro", h:"2.DELEGACIONES DE CENTRO",
+   lead:"Las delegaciones son el corazón de la representación y el primer contacto del estudiantado con sus derechos.",
+   body:"La DGE estará al servicio de su autonomía: no para decidir por ellas, sino para que tengan recursos, respaldo y relevo.",
+   img:"img/p5_443.jpg",
+   groups:[{label:null, items:[
+     ["2.1","Presupuesto digno y estable","Exigiremos al Rectorado que cumpla su compromiso de dotar presupuestariamente a todas las delegaciones. Si lo solicitan, las acompañaremos en la negociación con sus decanatos para lograr convenios estables, con partidas anuales protegidas frente a recortes. Además, renovaremos y difundiremos el Plan de Colaboración de la DGE."],["2.2","Respaldo en cada negociación","Pondremos el apoyo técnico, jurídico y presencial del personal cualiﬁcado de la DGE a disposición de cualquier delegación que negocie con decanatos, direcciones o departamentos, durante todo el proceso."],["2.3","Seguimiento real y vocales de rama activos","Mantendremos al menos una reunión ordinaria cada curso, al inicio, con cada delegado o delegada de centro y su equipo. Los Vocales de Rama serán un canal siempre disponible para detectar problemas a tiempo y elaborar informes de estado por centro."],
+     ["2.4","Digitalización y firma electrónica","Coordinaremos con el CSIRC y la Oﬁcina Web el soporte para que todas las delegaciones tengan web actualizada y correo institucional. Buscaremos alternativas ﬂexibles a los cursos presenciales y reclamaremos el acceso a la ﬁrma electrónica de la UGR."],["2.5","Relevo generacional","El relevo empieza antes de entrar en la universidad. Daremos protagonismo a la representación en el Salón Estudiantil, dirigido a secundaria, y en las Jornadas de Recepción para evitar que las delegaciones se vacíen cada año, y lo completaremos con Jornadas de Formación por áreas."],["2.6","Guías y microformaciones","Prepararemos guías de funcionamiento por cargo (delegación, secretaría, tesorería, académica y redes) y formaciones breves abiertas al estudiantado, que cada delegación podrá proponer según sus necesidades."]]}]},
+  {n:3, title:"Ceuta y Melilla", h:"3.CEUTA Y MELILLA",
+   lead:"Ceuta y Melilla no pueden seguir siendo campus periféricos ni recibir soluciones genéricas desde Granada.",
+   body:"No queremos prometer lo que no está en nuestra mano. Muchas de estas mejoras dependen del Rectorado, de los centros, de concursos públicos o de las propias ciudades. Nuestro compromiso es llevarlas a quien puede decidir, hacer seguimiento y contar en qué punto está cada una, también cuando no avance.",
+   imgs:["img/p6_80.jpg","img/p6_79.jpg"], mcls:"m-no-aside", inline:{1:"img/p6_79.jpg",2:"img/p6_80.jpg"},
+   groups:[
+     {label:"Campus de Ceuta", items:[["3.1","Cafetería","Insistiremos ante el Rectorado para que se desbloquee el concurso público de la cafetería e informaremos al campus del estado del procedimiento."],["3.2","Copistería","Pediremos mejoras en el servicio y en las condiciones del local, partiendo de las incidencias que nos traslade el propio estudiantado."],["3.3","Aulas electrificadas","Reclamaremos que las aulas estén dotadas de enchufes eléctricos para cargar dispositivos y propondremos empezar por las que más lo necesiten."],["3.4","Apoyo a las delegaciones locales","Reforzaremos el acompañamiento a las delegaciones del campus y trabajaremos para que cuenten con los recursos y el apoyo que necesiten."]]},
+     {label:"Campus de Melilla", items:[["3.5","Laboratorios de enfermería","Recogeremos con la delegación las carencias de material y equipamiento y solicitaremos su renovación, priorizando lo que afecte directamente a la docencia."],["3.6","Ágora y recuperación de espacios","Propondremos un espacio de encuentro tipo ágora para el estudiantado y solicitaremos que se liberen los pasillos que hoy se usan como almacén."],["3.7","Limpieza","Trasladaremos la necesidad de reforzar el personal de limpieza y haremos seguimiento del estado de las instalaciones."],["3.8","Transporte público","Las líneas de autobús no dependen de la universidad. Pediremos a la UGR que traslade a las administraciones competentes la mejora de las conexiones con los barrios periféricos."]]},
+     {label:"Ambos campus", items:[["3.9","Recursos, cultura y espacios seguros","Enviaremos periódicamente material informativo y merchandising, buscaremos adaptar las actividades culturales y formativas, y pediremos la extensión efectiva de los Puntos Violeta, los Puntos Arcoíris y los servicios de atención estudiantil."],["3.10","Presencia de la coordinación","Haremos, como mínimo, una visita institucional a Ceuta y otra a Melilla cada curso y estableceremos una persona de enlace permanente con cada campus. Además, ambos campus tendrán representación propia en el equipo."]]}]},
+  {n:4, title:"Calidad académica y conciliación", h:"4.CALIDAD ACADÉMICA Y CONCILIACIÓN",
+   lead:"Defender nuestros derechos académicos exige seguimiento constante y garantías reales.",
+   body:"La calidad se juega en la guía docente, en el examen, en las prácticas y en la queja que alguien se atreve a presentar. Queremos que ninguna se quede sin respuesta.",
+   imgs:["img/p3_422.jpg","img/p9_491.jpg"], media:"min(30vh,250px)", mcls:"one-m",
+   groups:[{label:null, items:[
+     ["4.1","Seguimiento del programa del Rectorado","Haremos seguimiento, medida a medida, de los compromisos que el equipo rectoral adquirió con el estudiantado en su programa. Mantendremos reuniones periódicas con cada vicerrectorado para pedir plazos y responsables, e informaremos al Pleno de lo cumplido y de lo que siga pendiente."],["4.2","Prácticas compatibles","Trabajaremos con las delegaciones de grados y másteres con alta carga práctica para ordenar el calendario de prácticas y evitar solapamientos con clases y exámenes."],["4.3","Quejas que no se pierden","Toda queja tendrá acuse de recibo en dos días hábiles, una persona responsable y acompañamiento durante todo el proceso. También pondremos al día las que llevan meses esperando."],["4.4","Ronda por los centros","Nos reuniremos con las coordinaciones académicas de cada delegación para conocer los problemas abiertos, la situación de la calidad académica, las quejas en curso y crear un grupo estable de coordinación académica."],
+     ["4.5","Evaluación y  calendario académico","Trabajaremos para cerrar la nueva Normativa de Evaluación y Calificación, garantizando que el uso de la IA por parte del estudiantado se regule de forma justa y no se pueda evaluar negativamente. Participaremos en la negociación del calendario académico 2027/2028 para que los plazos sean razonables y estén pensados para el estudiantado."],["4.6","Créditos por representación","Volveremos a negociar la cantidad de créditos reconocibles por representación y llevaremos adelante la propuesta aprobada en Pleno de ampliar el límite reconocible por actividades universitarias."],["4.7","Mejora de las guías docentes","Continuaremos la campaña iniciada por el mandato anterior para recoger solicitudes de mejora y trabajaremos con las delegaciones de centro para que las medidas se apliquen. Impulsaremos la creación de un grupo de trabajo junto con el Vicerrectorado de Calidad, Innovación Docente y Estudios de Grado, que solucione las irregularidades en las guías docentes."],["4.8","Renovación de grados","Revisaremos de cerca todos los cambios que se estén realizando en los planes de estudios actuales y daremos el apoyo necesario a las delegaciones para garantizar que se lleven a cabo de la mejor manera posible, haciendo especial hincapié en aquellos en proceso como el de Terapia Ocupacional, Enfermería o Ingeniería Informática, en la implementación de nuevos planes como el de Ingeniería de Tecnologías Industriales y de Materiales y en la supervisión de aquellos recientemente añadidos como el de Ciencia de Datos e Inteligencia Artificial o Ingeniería Biomédica."],
+     ["4.9","Recursos docentes actualizados","Impulsaremos la actualización de los materiales y recursos que se usan en la docencia de los grados."],["4.10","Encuestas de evaluación docente","Trabajaremos para terminar el proceso de mejora de las encuestas de evaluación docente y garantizar que esos resultados se vean reflejados en la docencia. Intentaremos potenciar la participación en ellas dándoles difusión cuando se encuentren disponibles para su respuesta y participaremos activamente en el programa DOCENTIA."]]}]},
+  {n:5, title:"Infraestructura y servicios", h:"5.INFRAESTRUCTURA Y SERVICIOS",
+   lead:"Estudiar en condiciones dignas requiere aulas equipadas, comida asequible y acceso real a la vivienda.",
+   body:"Pasamos muchas horas en los centros y una parte del estudiantado vive lejos de casa. Los servicios no son un extra: condicionan cómo se estudia.",
+   img:"img/p8_479.jpg", cls:"center",
+   groups:[{label:null, items:[
+     ["5.1","Plan de mantenimiento","Pediremos una reunión prioritaria con el Vicerrectorado de Infraestructuras y Sostenibilidad y exigiremos un plan urgente para corregir el mantenimiento deﬁciente, mejorar la climatización, ampliar espacios docentes y renovar laboratorios, talleres y equipos informáticos."],["5.2","Comedores universitarios","Los comedores son un servicio esencial para miles de estudiantes. Trabajaremos con el Servicio de Comedores Universitarios en las mejoras que tienen pendientes: más espacio en las horas punta, zonas de espera a cubierto, con toldos, y calidad y variedad de los menús. Para ello recogeremos las incidencias de cada comedor a través de las delegaciones."],["5.3","Comida y descanso","Exigiremos cafeterías, salas con microondas, fuentes de agua y zonas de descanso en las facultades que carezcan de ellas: lugares tranquilos y accesibles para desconectar y recuperar energías entre clases."],["5.4","Vivienda y plazas bonificadas","Trabajaremos con el Vicerrectorado de Estudiantes y la Oficina de Gestión de Alojamientos para ampliar las plazas bonificadas y becadas en residencias y colegios mayores, y para mejorar la información y el asesoramiento sobre alquiler que recibe el estudiantado."],
+     ["5.5","Transporte a los campus","Negociaremos mejores frecuencias, rutas, precios y líneas de autobús hacia los campus periféricos, especialmente Cartuja y Aynadamar."],["5.6","Espacios infrautilizados","Reivindicaremos la recuperación y el uso de espacios que deberían ser un símbolo de la universidad, como el campus náutico de Cubillas, la Casa de Porras, que forma parte de la red de espacios de La Madraza, y el albergue universitario de Sierra Nevada. Queremos evitar que la UGR pierda su cesión, como ya ha ocurrido con la Casa del Almirante, lo que obligó a trasladar los talleres que se impartían allí."],["5.7","Ocupación de salas en tiempo real","Trabajaremos para que la ocupación de las salas de estudio pueda consultarse en la web y en las pantallas de los centros, y pediremos una sala nocturna y de ﬁn de semana en Aynadamar."]]}]},
+  {n:6, title:"Compromiso social", h:"6.COMPROMISO SOCIAL",
+   lead:"La universidad pública debe ser un espacio seguro, accesible y libre de barreras económicas o discriminación.",
+   body:"Salud, igualdad e inclusión atraviesan toda la vida universitaria. Queremos que cada estudiante sepa a dónde acudir y encuentre a alguien que le acompañe.",
+   imgs:["img/p7_467.jpg","img/p9_496.jpg"], inline:{1:"img/p7_467.jpg",2:"img/p9_496.jpg"},
+   groups:[
+     {label:"Salud", items:[["6.1","Salud mental y atención psicológica","Exigiremos ampliar la plantilla del Gabinete Psicopedagógico para reducir las listas de espera y daremos máxima difusión al Taller de Ansiedad ante los Exámenes, al Programa de Atención a Estudiantes en Riesgo de Abandono y al protocolo PROSIRIS (Puntos Amarillos)."],["6.2","Salud sexual y deporte","Colaboraremos con el CEJOS en campañas de prevención de ITS y de educación afectivo-sexual, propondremos cursos de primeros auxilios para el estudiantado en todos los centros y reclamaremos instalaciones deportivas universitarias asequibles."]]},
+     {label:"Igualdad", items:[["6.3","Protocolo contra el acoso","Pediremos que se agilice el Protocolo contra el Acoso, adaptado a la Ley de Convivencia Universitaria, y crearemos una red conﬁdencial de acompañamiento en la DGE y las delegaciones."],["6.4","Espacios seguros e igualdad efectiva","Potenciaremos los Puntos Violeta y Arcoíris, pediremos que se agilice el cambio de nombre registral para personas trans y apoyaremos proyectos como Girls for Science."],["6.5","Fechas clave","El 11F, el 8M, el 1 de mayo, el 28J, el 11 de octubre y el 25N son las fechas en las que el estudiantado sale a defender la igualdad y sus derechos. Sumaremos a la DGE y a las delegaciones a esas convocatorias y las acompañaremos con actividades propias en los centros (charlas, talleres y campañas), para que no se queden en un comunicado."]]},
+     {label:"Inclusión", items:[["6.6","Accesibilidad universal","Haremos un mapeo de accesibilidad en todos los centros para detectar barreras y proponer soluciones: rampas, ascensores, señalización en braille y tecnología asistida en bibliotecas."],["6.7","Reforma del programa NEAE","Promoveremos la reforma de la normativa del Programa NEAE para combatir su estigmatización y pediremos reforzar el personal de trabajo social."],["6.8","Estudiantado mayor","Impulsaremos talleres prácticos de informática y redes sociales dirigidos al estudiantado mayor de la UGR."],["6.9","Sensibilización","Trabajaremos con entidades como CERMI, Fundación ONCE y UGR Solidaria en campañas de sensibilización en fechas como el Día Internacional de la Eliminación de la Discriminación Racial (21 de marzo), el Día Internacional del Pueblo Gitano (8 de abril), el Día Mundial de las Personas Refugiadas (20 de junio), el Día Internacional de las Personas con Discapacidad (3 de diciembre) y el Día de los Derechos Humanos (10 de diciembre)."],["6.10","Recursos a mano","Publicaremos una guía actualizada sobre salud mental, adicciones, violencia de género y acoso, y participaremos en el II Plan de Inclusión y Accesibilidad de la UGR."]]}]},
+  {n:7, title:"Becas, cultura y participación", h:"7.BECAS, CULTURA Y PARTICIPACIÓN",
+   lead:"Más ayudas, más cultura y puertas abiertas para participar sin necesidad de tener un cargo.",
+   body:"Una beca que no se conoce no ayuda a nadie, y una universidad es mucho más que solamente la docencia.",
+   img:"img/p10_508.jpg",
+   groups:[{label:null, items:[
+     ["7.1","Becas y difusión","Lanzaremos campañas claras sobre las ayudas del Plan Propio de la UGR (alojamiento, comedor, recursos informáticos, estudiante colaborador y ayudas sociales y NEAE) y las del Ministerio. Exigiremos ampliar las becas de material en grados con alto gasto como Odontología, Bellas Artes o Arquitectura."],["7.2","Cultura universitaria viva","Acercaremos la programación de La Madraza, la Casa de Porras y el Cinefórum, e impulsaremos iniciativas participativas como jornadas de orientación laboral."],["7.3","Asociacionismo","Defenderemos las subvenciones y los espacios para las asociaciones estudiantiles y trabajaremos para poner en marcha una Feria de Asociaciones."],["7.4","Formación para representar","Celebraremos las XIII Jornadas de Formación, con sesiones por cargo y área, y daremos continuidad a la Jornada de Formación Intensiva."],["7.5","Proyectos de estudiantes","Ayudaremos a que haya propuestas de todos los centros en el Programa de Incentivos para Proyectos Estudiantiles, a través de las delegaciones."]]}]},
+  {n:8, title:"Representación externa", h:"8.REPRESENTACIÓN EXTERNA",
+   lead:"La voz del estudiantado de Granada debe escucharse con fuerza en Andalucía, en España y en Europa.",
+   body:"Muchas decisiones que nos afectan se toman fuera de la UGR. Queremos llegar a esos espacios con trabajo preparado y volver contando lo que ha pasado.",
+   img:"img/p11_517.jpg",
+   groups:[{label:null, items:[
+     ["8.1","Arqus","Participaremos en el Consejo de Estudiantes de ARQUS y trasladaremos a la DGE y a las delegaciones lo que allí se trabaje, para que la alianza sea algo cercano y útil para el estudiantado."],["8.2","Erasmus+ y movilidad internacional","Reforzaremos el asesoramiento sobre Erasmus+ y movilidad propia, y daremos a conocer las acciones KA2 y KA3 del programa, que la UGR también ofrece aunque sean menos conocidas, reclamando que funcionen mejor. Pediremos además una revisión de los convenios de movilidad, firmados en su mayoría antes de la pandemia, porque las condiciones de muchas universidades y ciudades de destino han cambiado. Y animaremos a quienes participen a contar su experiencia a otros estudiantes."],["8.3","Defensa de lo público","Defenderemos un modelo universitario público y criterios de calidad, exigencia y garantías académicas para todas las instituciones. Reivindicaremos nuestra posición en contra de la creación masiva de las universidades privadas, con tres nuevas aprobadas y tres más en trámite, revisando los expedientes y presentando alegaciones junto a los demás consejos de estudiantes andaluces y denunciaremos que las universidades públicas se encontrarán en minoría en el Consejo Andaluz de Coordinación Universitaria con la entrada de las nuevas privadas."],["8.4","Financiación y precios","A través de CREUP, ACUA, CAEUA y CEUNE, y del diálogo con la Junta de Andalucía y la CRUE, trabajaremos por una ﬁnanciación adecuada de las universidades públicas andaluzas, por avanzar hacia la eliminación de las cuartas matrículas y sucesivas y por equiparar los precios públicos de Máster con los de Grado. Supervisaremos el fin del modelo de financiación actual en 2027 y defenderemos, junto al resto de consejos de estudiantes andaluces, nuestra propia posición en el nuevo modelo que garantice unos presupuestos justos para las universidades andaluzas."],["8.5","Comisión de Relaciones Externas","La reactivaremos en el nuevo mandato y presentaremos un informe al Pleno tras cada sesión. Repartiremos el trabajo de la representación externa y formaremos a más personas para que puedan asistir a eventos como las asambleas de CREUP."],["8.6","LUPA","Seguiremos de cerca el desarrollo final y la implementación de la LUPA, intentando que se admita el recurso constitucional presentado. Trabajaremos junto a la UGR para ampliar las becas de acreditación de títulos para que cubran el B2 también, requerido por la nueva LUPA."],["8.7","Granada y la UGR que viene","La UGR cumplirá 500 años en 2031 y la universidad que se está diseñando para entonces, con el V Centenario y proyectos como el nuevo campus de la Azucarera, es la que vivirá el estudiantado de los próximos años. Queremos que el estudiantado tenga voz en esa planificación y estrechar la relación con Granada como ciudad, más allá de sus instituciones. Formaremos a más personas del equipo para trabajar este ámbito de forma estable."]]}]},
+  {n:9, title:"Transparencia", h:"9.TRANSPARENCIA",
+   lead:"Quien representa tiene que rendir cuentas sin que haga falta pedírselas.",
+   body:"Cualquier estudiante debería poder saber qué hace la DGE, en qué gasta, qué ha decidido y qué ha cumplido de este programa. También lo que no haya salido y por qué.",
+   img:"img/p11_528.jpg",
+   groups:[{label:null, items:[
+     ["9.1","Informes de gestión por escrito","En cada Pleno ordinario, la documentación previa incluirá los informes de gestión de la Coordinación y de las Vicecoordinaciones."],["9.2","Cuentas claras","Tendremos en cada Pleno ordinario el informe económico de Tesorería y publicaremos un resumen comprensible de en qué se ha gastado el presupuesto."],["9.3","Actas, acuerdos e informes publicados","Las actas e informes aprobados, los acuerdos y la composición de las delegaciones estarán en la web de la DGE, actualizados, ordenados y fáciles de encontrar, respetando la protección de datos personales."],["9.4","Seguimiento del programa","Publicaremos cada cuatrimestre el estado de las propuestas del Plan General de Actuación redactado por la permanente: cumplida, en curso, pendiente o no viable, con una explicación."],
+     ["9.5","Reuniones institucionales","Informaremos de las reuniones relevantes con el Rectorado y otras instituciones: qué se pidió, qué respondieron y qué queda pendiente."],["9.6","Preguntas abiertas","Cualquier estudiante podrá preguntar a la Coordinación y a cada Vicecoordinación por su gestión y recibirá respuesta, sin necesidad de pertenecer al pleno de la DGE."]]}]}
+];
+
+/* ---------- plantillas ---------- */
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function homeHTML(){
+  return `
+  <section class="hero">
+    <section class="m-band" aria-label="Portada">
+      <p class="hero-kicker">Elecciones<br>DGE 2027</p>
+      <h1 class="hero-title">Programa<br>electoral</h1>
+      <p class="hero-name">Samir Cristian<br>Chahboune Alcalde</p>
+    </section>
+    <img class="hero-bg" src="img/hero.png" alt="Estudiantes de la DGE en una sala de trabajo">
+    <div class="hero-panel">
+      <div class="hero-text">
+        <p class="hero-kicker">Elecciones<br>DGE 2027</p>
+        <h1 class="hero-title">Programa<br>electoral</h1>
+        <p class="hero-name">Samir Cristian<br>Chahboune Alcalde</p>
+      </div>
+    </div>
+  </section>
+  <section class="blank" aria-label="Carta a todo el estudiantado"><div class="blank-in"><h2 class="blank-title">Carta al Pleno</h2>
+
+<p class="blank-saludo">Hola:</p>
+
+<p class="blank-text">
+Soy Samir Chahboune, estudio el Grado en Estudios Franceses en Filosofía y Letras y me presento a la Coordinación General de Estudiantes. Antes de hablarte de propuestas, quiero contarte desde dónde las hago.<br>
+<br>
+Empecé como delegado de grupo, en un aula como la tuya. De ahí pasé a la Junta de Facultad, al Claustro, a coordinar Cultura y Actos en mi delegación y a ser delegado de centro durante dos años. En la Delegación General he sido vocal de Artes y Humanidades, subdirector de Prensa y vicecoordinador de Política Universitaria.<br>
+<br>
+No te lo cuento para enseñar una lista de cargos. Te lo cuento porque en ese camino he aprendido que representar solo tiene sentido si cambia algo en el día a día: una queja que por fin recibe respuesta, unas prácticas que no chocan con un examen, una delegación que no tiene que empezar de cero.<br>
+<br>
+Por eso quiero una Delegación General ordenada, transparente y cercana, en la que participar sume y no agote. Una DGE que respalde a cada delegación sin decidir por ella, y que no trate a Ceuta y Melilla como campus de segunda.<br>
+<br>
+Eso se traduce en cosas concretas. Que toda queja tenga acuse de recibo en dos días hábiles y una persona responsable. Que pedir ayuda psicológica no signifique resignarse a una lista de espera, y por eso exigiremos más plantilla en el Gabinete Psicopedagógico. Que comer, descansar o llegar a tu facultad no sea una carrera de obstáculos. Y que puedas saber en qué gasta la DGE, qué ha decidido y qué ha cumplido.<br>
+<br>
+No te voy a prometer lo que no está en mi mano. Lo que dependa de nosotros, lo haremos. Lo que dependa del Rectorado, de la Junta de Andalucía o de otras instituciones, lo pelearemos con propuestas trabajadas. Y te contaré en qué punto está, también cuando la respuesta sea que no ha salido.<br>
+<br>
+Y no quiero hacerlo solo. Cuando algo requiera saber más, preguntaré a quien mejor lo conozca: a las delegaciones, que viven cada centro por dentro; a quienes han ejercido representación antes; a mi equipo y a ti, que sabes lo que pasa en tu aula. Escuchar no es un trámite: es la forma de decidir bien y de seguir aprendiendo.<br>
+<br>
+No hace falta que tengas un cargo para que esto vaya contigo. Lee el programa, discútelo, dime qué falta. Me encantará escucharte.
+</p>
+
+<p class="blank-despedida">
+<br>
+    Un abrazo,<br>
+Samir Cristian Chahboune Alcalde
+</p>
+  <section class="closing"><h2>Por una DGE ordenada, cercana y que rinde cuentas en Granada, Ceuta y Melilla</h2></section>`;
+}
+
+function personHTML(p, big){
+  return `<figure class="person${big ? ' big' : ''}">
+    <div class="frame"><div class="frame-in"><img src="${p.img}" alt="${esc(p.name)}"></div></div>
+    <figcaption><span class="role">${esc(p.role)}</span><span class="name">${esc(p.name)}</span></figcaption>
+  </figure>`;
+}
+
+function teamHTML(){
+  return `<div class="team-page">
+    <h1 class="page-title">0.EL EQUIPO</h1>
+    <div class="team">
+      ${personHTML(CGE, true)}
+      <div class="team-grid">${TEAM.map(p => personHTML(p)).join('')}</div>
+    </div>
+  </div>`;
+}
+
+function accHTML(items){
+  return items.map(([id, t, contenido]) => `
+    <div class="acc">
+      <button class="acc-btn" aria-expanded="false">
+        <span class="acc-title"><span class="acc-num">${id}</span>${esc(t)}</span>
+        <span class="acc-icon" aria-hidden="true"></span>
+      </button>
+      <div class="acc-panel" hidden>
+        <div class="info">${contenido || id}</div>
+      </div>
+    </div>`).join('');
+}
+
+function topicHTML(t){
+  const imgs = t.imgs || [t.img];
+  const style = t.media ? ` style="--h:${t.media}"` : (imgs.length > 1 ? ' style="--h:min(40vh,380px)"' : '');
+  return `<article class="topic ${t.cls || ''} ${t.mcls || ''}">
+    <div class="topic-main">
+      <h1 class="page-title">${esc(t.h)}</h1>
+      ${t.inline ? '' : `<figure class="frame m-img m-top"><div class="frame-in"><img src="${imgs[0]}" alt=""></div></figure>`}
+      <p class="lead">${esc(t.lead)}</p>
+      <p class="text">${esc(t.body)}</p>
+      ${t.groups.map((g, i) => `${t.inline && t.inline[i] ? `<figure class="frame m-img"><div class="frame-in"><img src="${t.inline[i]}" alt=""></div></figure>` : ''}${g.label ? `<h2 class="group">${esc(g.label)}</h2>` : ''}<div class="acc-list">${accHTML(g.items)}</div>`).join('')}
+    </div>
+    <aside class="topic-media"><div class="media-stack"${style}>${imgs.map(src => `<div class="frame"><div class="frame-in"><img src="${src}" alt=""></div></div>`).join('')}</div></aside>
+  </article>`;
+}
+
+/* ---------- rutas ---------- */
+const VIEWS = {inicio: {title:"Inicio", html: homeHTML}, equipo: {title:"0. El equipo", html: teamHTML}};
+TOPICS.forEach(t => VIEWS['punto-' + t.n] = {title: t.n + '. ' + t.title, html: () => topicHTML(t)});
+
+const app = document.getElementById('app');
+const drawer = document.getElementById('drawer');
+const scrim = document.getElementById('scrim');
+const menuBtn = document.getElementById('menuBtn');
+
+function buildMenu(){
+  const items = Object.keys(VIEWS).map(key => {
+    const v = VIEWS[key];
+    const num = key === 'inicio' ? '' : key === 'equipo' ? '0' : key.replace('punto-', '');
+    const label = key === 'inicio' ? 'Inicio' : key === 'equipo' ? 'El equipo' : TOPICS[+num - 1].title;
+    return `<li><a href="#${key}" data-key="${key}"><span class="n">${num}</span>${esc(label)}</a></li>`;
+  });
+  document.getElementById('menu').innerHTML = items.join('');
+}
+
+function setDrawer(open){
+  drawer.classList.toggle('open', open);
+  scrim.classList.toggle('open', open);
+  menuBtn.setAttribute('aria-expanded', String(open));
+  menuBtn.setAttribute('aria-label', open ? 'Cerrar índice' : 'Abrir índice');
+}
+
+function route(){
+  const hash = location.hash.replace('#', '') || 'inicio';
+  const key = VIEWS[hash] ? hash : 'inicio';
+  document.body.dataset.page = key;
+  app.innerHTML = VIEWS[key].html();
+  document.title = VIEWS[key].title + ' · Programa electoral DGE 2027';
+  document.querySelectorAll('.menu a').forEach(a => a.classList.toggle('current', a.dataset.key === key));
+  setDrawer(false);
+  window.scrollTo(0, 0);
+}
+
+menuBtn.addEventListener('click', () => setDrawer(!drawer.classList.contains('open')));
+scrim.addEventListener('click', () => setDrawer(false));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') setDrawer(false); });
+window.addEventListener('hashchange', route);
+
+app.addEventListener('click', e => {
+  const btn = e.target.closest('.acc-btn');
+  if (!btn) return;
+  const acc = btn.parentElement;
+  const open = !acc.classList.contains('open');
+  acc.classList.toggle('open', open);
+  btn.setAttribute('aria-expanded', String(open));
+  acc.querySelector('.acc-panel').hidden = !open;
+});
+
+const accessibilityBtn = document.getElementById('accessibilityBtn');
+
+accessibilityBtn.addEventListener('click', () => {
+  const active = document.body.classList.toggle('accessibility-mode');
+
+  accessibilityBtn.setAttribute('aria-pressed', String(active));
+  accessibilityBtn.setAttribute(
+    'aria-label',
+    active ? 'Desactivar modo de accesibilidad' : 'Activar modo de accesibilidad'
+  );
+});
+
+buildMenu();
+route();
+</script>
+ </body>
+</html>
